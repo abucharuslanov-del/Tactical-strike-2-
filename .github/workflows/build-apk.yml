@@ -24,6 +24,15 @@ jobs:
         uses: android-actions/setup-android@v3
       - name: Install Android platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Rebuild game ZIP from repository parts
+        run: |
+          cat archive-parts/part00.b64 > game.b64
+          head -c 4500 archive-parts/part01.b64 >> game.b64
+          head -c 4500 archive-parts/part02.b64 >> game.b64
+          head -c 4500 archive-parts/part03.b64 >> game.b64
+          cat archive-parts/part04.b64 >> game.b64
+          base64 --decode game.b64 > tactical-strike-uzbek-edition.zip
+          unzip -t tactical-strike-uzbek-edition.zip
       - name: Prepare game files
         run: |
           mkdir -p app/src/main/assets/site
